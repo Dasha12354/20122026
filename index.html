@@ -13,7 +13,7 @@
 
   <!-- ЭКРАН ПАРОЛЯ -->
   <main id="gate">
-    <h1>Тук-тук, какашка</h1>
+    <h1>Тук-тук, Бодик</h1>
     <p>Эта комната только для тебя. Введи дату, когда всё началось.</p>
     <div class="field" id="field">
       <input id="pass" type="text" inputmode="numeric" placeholder="дд.мм.гггг" autocomplete="off">
@@ -23,27 +23,159 @@
   </main>
 
   <!-- КОМНАТА -->
-  <main id="app" hidden>,
+  <main id="app" hidden>
     <header>
-      <h2>Приветики , ты все таки добрался</h2>
+      <h2>Приветики, ты все таки добрался</h2>
       <p id="counter"></p>
     </header>
 
     <section id="room" aria-label="Комната">
-      <div class="window"><button id="moon" aria-label="Луна">🌙</button></div>
-      <div class="rug"></div>
+<svg viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2478"/><stop offset="1" stop-color="#2a1850"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f3068"/><stop offset="1" stop-color="#2c1a42"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0828"/><stop offset="1" stop-color="#2d1c66"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5a8c"/><stop offset="1" stop-color="#7a3a8c"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd89a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd89a" stop-opacity="0"/></radialGradient>
+</defs>
 
-      <button class="obj" data-id="history" style="--x:50;--y:22;--mx:50;--my:17"><span>🖼️</span><em>Наша история</em></button>
-      <button class="obj" data-id="motivation" style="--x:30;--y:38;--mx:20;--my:34"><span>🏆</span><em>Для мотивации</em></button>
-      <button class="obj" data-id="bored" style="--x:72;--y:38;--mx:78;--my:34"><span>📺</span><em>Если скучно</em></button>
-      <button class="obj" data-id="door" style="--x:92;--y:56;--mx:84;--my:52"><span>🚪</span><em>Если поссорились</em></button>
-      <button class="obj" data-id="sleep" style="--x:20;--y:66;--mx:22;--my:60"><span>🛏️</span><em>Если не спится</em></button>
-      <button class="obj" data-id="miss" style="--x:50;--y:70;--mx:70;--my:66"><span>📱</span><em>Если скучаешь</em></button>
-      <button class="obj" data-id="angry" style="--x:8;--y:84;--mx:14;--my:78"><span>🌵</span><em>Если злишься</em></button>
-      <button class="obj" data-id="games" style="--x:80;--y:80;--mx:82;--my:80"><span>🎮</span><em>Что делаем?</em></button>
-      <button class="obj" data-id="love" style="--x:62;--y:88;--mx:50;--my:90"><span>🎁</span><em>Почему я тебя люблю</em></button>
-      <button class="obj" data-id="letter" style="--x:36;--y:86;--mx:28;--my:90"><span>💌</span><em>Письмо на годовщину</em></button>
-    </section>
+<!-- стены и пол -->
+<rect width="360" height="395" fill="url(#wall)"/>
+<rect y="395" width="360" height="165" fill="url(#floor)"/>
+<rect y="391" width="360" height="7" fill="#1d1033"/>
+<g stroke="#ffffff12" stroke-width="1"><path d="M0 430H360M0 470H360M0 515H360"/></g>
+
+<!-- гирлянда -->
+<path d="M0 20Q45 50 90 28Q135 8 180 30Q225 52 270 30Q315 10 360 28" fill="none" stroke="#120a22" stroke-width="1.5"/>
+<g class="bulbs"><circle cx="45" cy="37" r="4" fill="#ff8fab"/><circle cx="90" cy="28" r="4" fill="#ffc27a"/><circle cx="135" cy="18" r="4" fill="#e0aaff"/><circle cx="180" cy="30" r="4" fill="#ff8fab"/><circle cx="225" cy="41" r="4" fill="#ffc27a"/><circle cx="270" cy="30" r="4" fill="#e0aaff"/><circle cx="315" cy="19" r="4" fill="#ff8fab"/></g>
+
+<!-- окно с луной (пасхалка: 5 нажатий) -->
+<rect x="20" y="62" width="100" height="125" rx="6" fill="#120a22"/>
+<rect x="26" y="68" width="88" height="113" fill="url(#sky)"/>
+<g fill="#fff3e6" class="stars"><circle cx="40" cy="85" r="1.3"/><circle cx="58" cy="120" r="1"/><circle cx="100" cy="82" r="1.4"/><circle cx="45" cy="150" r="1.2"/><circle cx="95" cy="150" r="1"/><circle cx="70" cy="75" r="1"/></g>
+<path d="M70 68V181M26 124H114" stroke="#120a22" stroke-width="3"/>
+<g id="moon" style="cursor:pointer"><circle cx="85" cy="100" r="22" fill="transparent"/><circle cx="85" cy="100" r="14" fill="#ffe9b0"/><circle cx="91" cy="96" r="12" fill="#1c1456"/></g>
+<rect x="14" y="58" width="112" height="5" rx="2" fill="#8a5a3a"/>
+<path d="M14 63h26v125q-13-8-26 0z" fill="#8a2f6a"/><path d="M126 63h-26v125q13-8 26 0z" fill="#8a2f6a"/>
+<rect x="14" y="187" width="112" height="6" rx="2" fill="#8a5a3a"/>
+
+<!-- часы (декор) -->
+<circle cx="315" cy="78" r="20" fill="#fff3e6" stroke="#120a22" stroke-width="4"/>
+<path d="M315 78V65M315 78l9 5" stroke="#120a22" stroke-width="2.2" stroke-linecap="round"/><circle cx="315" cy="78" r="2" fill="#ff5d8f"/>
+
+<!-- полка (декор) -->
+<rect x="236" y="168" width="112" height="6" rx="2" fill="#8a5a3a"/>
+<g><rect x="300" y="134" width="9" height="34" fill="#ff8fab"/><rect x="310" y="140" width="8" height="28" fill="#6aa7ff"/><rect x="319" y="132" width="10" height="36" fill="#ffc27a"/><rect x="330" y="142" width="8" height="26" fill="#9be0b0"/></g>
+
+<!-- ПРЕДМЕТЫ -->
+<!-- наша история: рамки -->
+<g class="obj" data-id="history" tabindex="0" role="button" aria-label="Наша история">
+<circle class="halo" cx="198" cy="95" r="72" fill="url(#glow)"/>
+<rect x="140" y="52" width="120" height="100" fill="transparent"/>
+<rect x="148" y="60" width="52" height="64" rx="3" fill="#c98b5a"/><rect x="153" y="65" width="42" height="54" fill="#5a3a8a"/><path d="M174 106c-14-10-14-22-6-22 4 0 6 3 6 3s2-3 6-3c8 0 8 12-6 22z" fill="#ff5d8f"/>
+<rect x="208" y="70" width="40" height="40" rx="3" fill="#c98b5a"/><rect x="212" y="74" width="32" height="32" fill="#2a1a5e"/><circle cx="228" cy="86" r="6" fill="#ffe9b0"/><path d="M212 106l12-12 10 8 10-6v10z" fill="#3fa06a"/>
+<rect x="214" y="116" width="28" height="28" rx="3" fill="#c98b5a"/><rect x="218" y="120" width="20" height="20" fill="#7a2f5f"/><path d="M228 135c-7-5-7-11-3-11 2 0 3 2 3 2s1-2 3-2c4 0 4 6-3 11z" fill="#ffc2d1"/>
+<text class="lbl" x="198" y="164">Наша история</text>
+</g>
+
+<!-- мотивация: кубок -->
+<g class="obj" data-id="motivation" tabindex="0" role="button" aria-label="Для мотивации">
+<circle class="halo" cx="262" cy="140" r="42" fill="url(#glow)"/>
+<rect x="238" y="104" width="48" height="66" fill="transparent"/>
+<g class="bob"><rect x="251" y="160" width="22" height="8" rx="2" fill="#c9922f"/><rect x="258" y="148" width="8" height="13" fill="#e6b04a"/>
+<path d="M247 118h30v14q0 17-15 17-15 0-15-17z" fill="#ffc94d"/><path d="M247 124h-6q0 12 8 12M277 124h6q0 12-8 12" fill="none" stroke="#e6b04a" stroke-width="3"/><path d="M256 124v10" stroke="#fff3c0" stroke-width="3" stroke-linecap="round"/></g>
+<text class="lbl" x="262" y="106">Для мотивации</text>
+</g>
+
+<!-- ссора: дверь -->
+<g class="obj" data-id="door" tabindex="0" role="button" aria-label="Если поссорились">
+<circle class="halo" cx="203" cy="300" r="100" fill="url(#glow)"/>
+<rect x="174" y="208" width="58" height="187" rx="3" fill="#120a22"/>
+<rect x="179" y="213" width="48" height="182" fill="#7b4b3a"/>
+<rect x="185" y="222" width="36" height="66" rx="2" fill="#693d2f"/><rect x="185" y="298" width="36" height="86" rx="2" fill="#693d2f"/>
+<rect x="224" y="213" width="3" height="182" fill="#ffc27a" opacity=".7"/><circle cx="217" cy="305" r="3.5" fill="#ffc94d"/>
+<text class="lbl" x="203" y="201">Если поссорились</text>
+</g>
+
+<!-- не спится: кровать -->
+<g class="obj" data-id="sleep" tabindex="0" role="button" aria-label="Если не спится">
+<circle class="halo" cx="115" cy="345" r="88" fill="url(#glow)"/>
+<rect x="54" y="262" width="14" height="133" rx="4" fill="#5a3a7a"/>
+<rect x="54" y="372" width="124" height="23" rx="4" fill="#3a2358"/>
+<rect x="66" y="338" width="110" height="36" rx="10" fill="#e8d9f5"/>
+<rect x="104" y="326" width="72" height="48" rx="12" fill="#ff8fab"/><path d="M118 328v44M134 328v44M150 328v44" stroke="#ff5d8f" stroke-width="3" opacity=".6"/>
+<rect x="70" y="318" width="38" height="22" rx="10" fill="#fff3e6"/>
+<rect x="170" y="352" width="8" height="43" rx="3" fill="#5a3a7a"/>
+<text class="lbl" x="122" y="306">Если не спится</text>
+</g>
+
+<!-- скучаешь: телефон на тумбочке -->
+<g class="obj" data-id="miss" tabindex="0" role="button" aria-label="Если скучаешь">
+<circle class="halo" cx="30" cy="345" r="40" fill="url(#glow)"/>
+<rect x="12" y="345" width="38" height="50" rx="3" fill="#4a2d63"/><path d="M12 368h38" stroke="#2c1a42" stroke-width="2"/><circle cx="31" cy="381" r="2.5" fill="#ffc94d"/>
+<g class="bob"><rect x="22" y="316" width="18" height="28" rx="4" fill="#120a22" stroke="#ffc27a" stroke-width="1.5"/><rect x="24.5" y="320" width="13" height="20" rx="2" fill="#ff8fab"/><path d="M31 336c-5-4-5-8-2-8 1.5 0 2 1.5 2 1.5s.5-1.5 2-1.5c3 0 3 4-2 8z" fill="#fff"/></g>
+<text class="lbl" x="38" y="308">Если скучаешь</text>
+</g>
+
+<!-- декор: растение у двери -->
+<g><rect x="240" y="373" width="16" height="22" rx="2" fill="#c9704a"/><ellipse cx="248" cy="352" rx="5" ry="18" fill="#3fa06a"/><ellipse cx="241" cy="360" rx="4" ry="13" fill="#2f8a5a" transform="rotate(-25 241 360)"/><ellipse cx="256" cy="358" rx="4" ry="13" fill="#2f8a5a" transform="rotate(25 256 358)"/></g>
+
+<!-- скучно: телевизор -->
+<g class="obj" data-id="bored" tabindex="0" role="button" aria-label="Если скучно">
+<circle class="halo" cx="307" cy="320" r="80" fill="url(#glow)"/>
+<rect x="262" y="340" width="90" height="55" rx="3" fill="#4a2d63"/><path d="M307 340v55" stroke="#2c1a42" stroke-width="2"/><circle cx="299" cy="367" r="2" fill="#ffc94d"/><circle cx="315" cy="367" r="2" fill="#ffc94d"/>
+<rect x="268" y="282" width="78" height="52" rx="4" fill="#120a22"/><rect x="272" y="286" width="70" height="42" rx="2" fill="url(#scr)" class="screen"/>
+<path d="M300 298l16 9-16 9z" fill="#fff3e6" opacity=".9"/>
+<rect x="298" y="334" width="18" height="6" fill="#120a22"/>
+<text class="lbl" x="307" y="274">Если скучно</text>
+</g>
+
+<!-- ковёр -->
+<ellipse cx="180" cy="490" rx="160" ry="56" fill="#7a2f5f"/>
+<ellipse cx="180" cy="490" rx="130" ry="42" fill="#5b2250" stroke="#ffc2d1" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+<!-- декор: котик -->
+<g><ellipse cx="243" cy="506" rx="16" ry="9" fill="#9a8ab8"/><circle cx="259" cy="503" r="7" fill="#9a8ab8"/><path d="M255 498l1-6 4 4zM262 498l3-5 1 6z" fill="#9a8ab8"/><path d="M228 508q-8-2-6-9" fill="none" stroke="#9a8ab8" stroke-width="3" stroke-linecap="round"/><text x="268" y="494" font-size="9" fill="#fff3e6" opacity=".8" font-family="Nunito">z z</text></g>
+
+<!-- злишься: кактус -->
+<g class="obj" data-id="angry" tabindex="0" role="button" aria-label="Если злишься">
+<circle class="halo" cx="48" cy="494" r="46" fill="url(#glow)"/>
+<ellipse cx="48" cy="531" rx="22" ry="5" fill="#120a22" opacity=".4"/>
+<rect x="42" y="462" width="14" height="50" rx="7" fill="#3fa06a"/><rect x="30" y="478" width="14" height="8" rx="4" fill="#3fa06a"/><rect x="30" y="470" width="8" height="16" rx="4" fill="#3fa06a"/><rect x="54" y="482" width="14" height="8" rx="4" fill="#3fa06a"/><rect x="60" y="473" width="8" height="17" rx="4" fill="#3fa06a"/>
+<path d="M44 476l4 2M54 476l-4 2" stroke="#120a22" stroke-width="2" stroke-linecap="round"/><path d="M45 487q3-3 6 0" fill="none" stroke="#120a22" stroke-width="2" stroke-linecap="round"/>
+<path d="M33 508h30l-4 22H37z" fill="#c9704a"/>
+<text class="lbl" x="48" y="453">Если злишься</text>
+</g>
+
+<!-- письмо на годовщину -->
+<g class="obj" data-id="letter" tabindex="0" role="button" aria-label="Письмо на годовщину">
+<circle class="halo" cx="112" cy="492" r="48" fill="url(#glow)"/>
+<ellipse cx="112" cy="514" rx="26" ry="5" fill="#120a22" opacity=".4"/>
+<g class="bob"><rect x="90" y="476" width="44" height="30" rx="4" fill="#fff3e6"/><path d="M90 479l22 17 22-17" fill="none" stroke="#c9a9b8" stroke-width="2"/><circle cx="112" cy="493" r="6" fill="#ff5d8f"/>
+<rect x="124" y="466" width="14" height="11" rx="2" fill="#ffc27a"/><path d="M127 466v-4q4-6 8 0v4" fill="none" stroke="#ffc27a" stroke-width="2"/></g>
+<text class="lbl" x="112" y="529">Письмо на годовщину</text>
+</g>
+
+<!-- почему люблю: подарок -->
+<g class="obj" data-id="love" tabindex="0" role="button" aria-label="Почему я тебя люблю">
+<circle class="halo" cx="200" cy="485" r="52" fill="url(#glow)"/>
+<ellipse cx="200" cy="510" rx="28" ry="5" fill="#120a22" opacity=".4"/>
+<g class="bob"><rect x="178" y="472" width="44" height="34" rx="3" fill="#ff5d8f"/><rect x="174" y="460" width="52" height="14" rx="3" fill="#ff8fab"/><rect x="196" y="460" width="8" height="46" fill="#ffc27a"/>
+<ellipse cx="190" cy="455" rx="10" ry="6" fill="#ffc27a" transform="rotate(-20 190 455)"/><ellipse cx="210" cy="455" rx="10" ry="6" fill="#ffc27a" transform="rotate(20 210 455)"/></g>
+<text class="lbl" x="200" y="546">Почему я тебя люблю</text>
+</g>
+
+<!-- что делаем: геймпад -->
+<g class="obj" data-id="games" tabindex="0" role="button" aria-label="Что делаем сегодня">
+<circle class="halo" cx="297" cy="492" r="50" fill="url(#glow)"/>
+<ellipse cx="297" cy="514" rx="30" ry="5" fill="#120a22" opacity=".4"/>
+<g class="bob"><rect x="270" y="478" width="54" height="26" rx="13" fill="#2d2d4a" stroke="#ffc27a" stroke-width="1.5"/>
+<path d="M283 485v12M277 491h12" stroke="#fff3e6" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="312" cy="486" r="3" fill="#ff5d8f"/><circle cx="318" cy="492" r="3" fill="#ffc94d"/><circle cx="306" cy="492" r="3" fill="#6aa7ff"/><circle cx="312" cy="498" r="3" fill="#9be0b0"/></g>
+<text class="lbl" x="297" y="529">Что делаем сегодня?</text>
+</g>
+</svg>
+</section>
     <p class="hint">Нажимай на предметы в комнате 👆</p>
   </main>
 
@@ -62,5 +194,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script>document.querySelectorAll(".obj").forEach(o=>o.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o.dispatchEvent(new MouseEvent("click"))}}))</script>
 </body>
 </html>
