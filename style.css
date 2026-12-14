@@ -99,3 +99,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .halo, .bob, .screen, .stars circle, .bulbs circle, .card, .field.shake { animation: none; }
   #gate { transition: none; }
 }
+
+/* --- колесо --- */
+#p-wheel { position: relative; width: min(300px, 100%); margin: 14px auto 0; }
+#p-wheel[hidden] { display: none; }
+#wheel { width: 100%; height: auto; display: block; }
+#p-wheel .ptr {
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  border-left: 13px solid transparent; border-right: 13px solid transparent; border-top: 26px solid var(--cream);
+  filter: drop-shadow(0 2px 3px #000a);
+}
