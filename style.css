@@ -47,44 +47,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* --- комната --- */
 #app { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 20px 14px 40px; text-align: center; }
-#app header h2 { font-size: 2.6rem; color: var(--rose); }
-#counter { margin: 4px 0 16px; opacity: .9; }
+#app header h2 { font-size: 2.6rem; color: var(--rose); line-height: 1.1; }
+#counter { margin: 6px 0 16px; opacity: .9; }
 #room {
-  position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden;
-  background: linear-gradient(var(--wall) 0 62%, var(--floor) 62%);
+  width: min(440px, 100%); margin: 0 auto; border-radius: 22px; overflow: hidden;
   box-shadow: 0 0 0 6px #120a22, 0 20px 60px #000a;
 }
-.window {
-  position: absolute; left: 6%; top: 8%; width: 16%; aspect-ratio: 1; border-radius: 12px;
-  background: linear-gradient(#0c0828, #2a1a5e); border: 5px solid #120a22;
-  display: grid; place-items: center;
+#room svg { display: block; width: 100%; height: auto; }
+.lbl {
+  font: 700 10px "Nunito", system-ui, sans-serif; fill: var(--cream); text-anchor: middle;
+  stroke: #120a22; stroke-width: 3.5px; paint-order: stroke; pointer-events: none;
 }
-#moon { background: none; border: 0; font-size: clamp(1.4rem, 4vw, 2.6rem); }
-.rug {
-  position: absolute; left: 25%; top: 72%; width: 50%; height: 22%; border-radius: 50%;
-  background: repeating-radial-gradient(#7a2f5f 0 8px, #5b2250 8px 16px); opacity: .7;
-}
-.obj {
-  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%);
-  background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  transition: transform .2s; animation: float 4s ease-in-out infinite;
-}
-.obj:nth-child(even) { animation-delay: -2s; }
-.obj span { font-size: clamp(2rem, 7vw, 3.6rem); filter: drop-shadow(0 4px 8px #000a); }
-.obj em {
-  font-style: normal; font-size: clamp(.62rem, 1.8vw, .85rem); font-weight: 700;
-  background: #120a22cc; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
-}
-.obj:hover, .obj:focus-visible { transform: translate(-50%, -50%) scale(1.18) rotate(-4deg); }
-.obj:hover span { filter: drop-shadow(0 0 16px var(--lamp)); }
-@keyframes float { 50% { margin-top: -6px; } }
+.obj { cursor: pointer; outline: none; }
+.halo { opacity: .35; animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.obj:nth-of-type(even) .halo { animation-delay: -1.4s; }
+@keyframes pulse { 50% { opacity: .95; transform: scale(1.12); } }
+.bob { animation: bob 3.6s ease-in-out infinite; }
+.obj:nth-of-type(even) .bob { animation-delay: -1.8s; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.obj:hover .halo, .obj:focus-visible .halo { opacity: 1; animation: none; transform: scale(1.2); }
+.obj:hover .lbl, .obj:focus-visible .lbl { fill: var(--lamp); }
+.screen { animation: tv 4s steps(1) infinite; }
+@keyframes tv { 33% { opacity: .75; } 66% { opacity: .9; } }
+.stars circle, .bulbs circle { animation: tw 3s ease-in-out infinite; }
+.stars circle:nth-child(odd), .bulbs circle:nth-child(odd) { animation-delay: -1.5s; }
+@keyframes tw { 50% { opacity: .35; } }
 .hint { margin-top: 14px; opacity: .7; }
-
-@media (max-width: 640px) {
-  #room { aspect-ratio: 3 / 4.2; }
-  .obj { left: calc(var(--mx) * 1%); top: calc(var(--my) * 1%); }
-  .window { width: 24%; }
-}
 
 /* --- окно предмета --- */
 #panel {
@@ -108,6 +96,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #p-media figcaption { margin-top: 6px; font-size: .9rem; opacity: .8; }
 
 @media (prefers-reduced-motion: reduce) {
-  .obj, .card, .field.shake { animation: none; }
+  .halo, .bob, .screen, .stars circle, .bulbs circle, .card, .field.shake { animation: none; }
   #gate { transition: none; }
 }
