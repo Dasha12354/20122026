@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Комната Бодика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="petals"></canvas>
+
+  <!-- ЭКРАН ПАРОЛЯ -->
+  <main id="gate">
+    <h1>Тук-тук, какашка</h1>
+    <p>Эта комната только для тебя. Введи дату, когда всё началось.</p>
+    <div class="field" id="field">
+      <input id="pass" type="text" inputmode="numeric" placeholder="дд.мм.гггг" autocomplete="off">
+      <button id="enter">Войти</button>
+    </div>
+    <p id="error" role="alert"></p>
+  </main>
+
+  <!-- КОМНАТА -->
+  <main id="app" hidden>,
+    <header>
+      <h2>Приветики , ты все таки добрался</h2>
+      <p id="counter"></p>
+    </header>
+
+    <section id="room" aria-label="Комната">
+      <div class="window"><button id="moon" aria-label="Луна">🌙</button></div>
+      <div class="rug"></div>
+
+      <button class="obj" data-id="history" style="--x:50;--y:22;--mx:50;--my:17"><span>🖼️</span><em>Наша история</em></button>
+      <button class="obj" data-id="motivation" style="--x:30;--y:38;--mx:20;--my:34"><span>🏆</span><em>Для мотивации</em></button>
+      <button class="obj" data-id="bored" style="--x:72;--y:38;--mx:78;--my:34"><span>📺</span><em>Если скучно</em></button>
+      <button class="obj" data-id="door" style="--x:92;--y:56;--mx:84;--my:52"><span>🚪</span><em>Если поссорились</em></button>
+      <button class="obj" data-id="sleep" style="--x:20;--y:66;--mx:22;--my:60"><span>🛏️</span><em>Если не спится</em></button>
+      <button class="obj" data-id="miss" style="--x:50;--y:70;--mx:70;--my:66"><span>📱</span><em>Если скучаешь</em></button>
+      <button class="obj" data-id="angry" style="--x:8;--y:84;--mx:14;--my:78"><span>🌵</span><em>Если злишься</em></button>
+      <button class="obj" data-id="games" style="--x:80;--y:80;--mx:82;--my:80"><span>🎮</span><em>Что делаем?</em></button>
+      <button class="obj" data-id="love" style="--x:62;--y:88;--mx:50;--my:90"><span>🎁</span><em>Почему я тебя люблю</em></button>
+      <button class="obj" data-id="letter" style="--x:36;--y:86;--mx:28;--my:90"><span>💌</span><em>Письмо на годовщину</em></button>
+    </section>
+    <p class="hint">Нажимай на предметы в комнате 👆</p>
+  </main>
+
+  <!-- ОКНО ВНУТРИ ПРЕДМЕТА -->
+  <div id="panel" hidden>
+    <div class="card">
+      <button id="close" aria-label="Закрыть">✕</button>
+      <h3 id="p-title"></h3>
+      <p id="p-text"></p>
+      <div id="p-random" hidden>
+        <button id="p-btn"></button>
+        <p id="p-result"></p>
+      </div>
+      <div id="p-media"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

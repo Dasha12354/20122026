@@ -1,0 +1,221 @@
+/* ============ НАСТРОЙКИ ============ */
+const START = new Date(2025, 0, 11); // 11 января 2025
+const ANNIVERSARY = new Date(2027, 0, 11); // когда откроется письмо
+
+// Принимаются любые варианты: 11.01.2025, 11012025, 11 01 25 и т.д.
+const PASSWORDS = ["11012025", "110125"];
+
+const WRONG = [
+  "Серьёзно? Ты забыл? 😳",
+  "Ммм, нет. Подумай ещё 🤨",
+  "Эта дата точно есть в твоём телефоне 📅",
+  "Я записала, что ты ошибся. В блокнотик 📝",
+  "Подсказка: январь. Остальное сам 😏",
+];
+
+/* ============ СОДЕРЖИМОЕ ПРЕДМЕТОВ ============
+   Фото и видео кладёшь в папку media и добавляешь так:
+   { type: "img",   src: "media/foto1.jpg",  caption: "Подпись" }
+   { type: "video", src: "media/video1.mp4", caption: "Подпись" }
+   { type: "text",  caption: "Просто текст" }
+*/
+const SECTIONS = {
+  bored: {
+    title: "Если тебе скучно",
+    text: "Так, скучающий Бодик, держи спасение.",
+    media: [{ type: "text", caption: "Сюда добавь наши смешные видео и мемы." }],
+  },
+  motivation: {
+    title: "Для мотивации",
+    text: "Ты справишься. Я в тебя верю больше, чем ты сам.",
+    media: [{ type: "text", caption: "Сюда добавь голосовое или фото, где ты крутой." }],
+  },
+  sleep: {
+    title: "Если не спится",
+    text: "Закрой глаза. Я рядом, даже если через экран.",
+    media: [{ type: "text", caption: "Сюда добавь спокойную музыку или письмо на ночь." }],
+  },
+  door: {
+    title: "Если мы поссорились",
+    text: "Прости. Давай обниматься и забудем, из-за чего всё было.",
+    media: [{ type: "text", caption: "Сюда добавь милое извинение и наши лучшие моменты." }],
+  },
+  angry: {
+    title: "Если злишься",
+    text: "Выдохни. Вот тебе кактус, он злится вместе с тобой 🌵",
+    media: [{ type: "text", caption: "Сюда добавь что-то смешное, чтобы разрядить." }],
+  },
+  miss: {
+    title: "Если скучаешь по мне",
+    text: "Я тоже. Включай.",
+    media: [{ type: "text", caption: "Сюда добавь видео или голосовое от тебя." }],
+  },
+  history: {
+    title: "Наша история",
+    text: "С чего всё началось и что было дальше.",
+    media: [
+      { type: "text", caption: "11 января 2025: начало. Добавь сюда фото и подпись." },
+      { type: "text", caption: "Первое свидание, поездки, важные дни: добавляй по порядку." },
+    ],
+  },
+  games: {
+    title: "Что делаем сегодня?",
+    text: "Не можем решить? Пусть решит судьба.",
+    random: {
+      button: "Крутить колесо",
+      list: ["Смотрим фильм 🎬", "Заказываем еду 🍕", "Идём гулять 🌳", "Массаж (по очереди) 💆", "Играем во что-нибудь 🎮", "Готовим вместе 🍳", "Просто обнимаемся весь вечер 🫂"],
+    },
+  },
+  love: {
+    title: "Почему я тебя люблю",
+    text: "Причин много, вот случайная.",
+    random: {
+      button: "Показать причину",
+      list: ["Ты меня смешишь", "Ты самый тёплый", "Рядом с тобой спокойно", "Замени на свои причины, их можно сколько угодно"],
+    },
+  },
+};
+
+const SECRET = {
+  title: "Ты нашёл секрет 🤫",
+  text: "Пять раз нажал на луну, значит, внимательный. Здесь напиши самое личное.",
+};
+
+/* ============ ПАРОЛЬ ============ */
+const $ = (id) => document.getElementById(id);
+let wrongCount = 0;
+
+function tryEnter() {
+  const digits = $("pass").value.replace(/\D/g, "");
+  if (PASSWORDS.includes(digits)) {
+    burst = true;
+    $("gate").classList.add("leaving");
+    setTimeout(() => {
+      $("gate").hidden = true;
+      $("app").hidden = false;
+      burst = false;
+    }, 800);
+  } else {
+    $("error").textContent = WRONG[wrongCount++ % WRONG.length];
+    const f = $("field");
+    f.classList.remove("shake");
+    void f.offsetWidth;
+    f.classList.add("shake");
+  }
+}
+$("enter").onclick = tryEnter;
+$("pass").addEventListener("keydown", (e) => e.key === "Enter" && tryEnter());
+
+/* ============ СЧЁТЧИК ============ */
+function tick() {
+  const s = Math.floor((Date.now() - START) / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+  $("counter").textContent = `Мы вместе уже ${d} дн. ${h} ч. ${m} мин. ${s % 60} сек. ❤️`;
+}
+tick();
+setInterval(tick, 1000);
+
+/* ============ ОКНО ПРЕДМЕТА ============ */
+function openPanel(data) {
+  $("p-title").textContent = data.title;
+  $("p-text").textContent = data.text || "";
+  const rnd = $("p-random");
+  rnd.hidden = !data.random;
+  $("p-result").textContent = "";
+  if (data.random) {
+    $("p-btn").textContent = data.random.button;
+    $("p-btn").onclick = () => {
+      const l = data.random.list;
+      $("p-result").textContent = l[Math.floor(Math.random() * l.length)];
+    };
+  }
+  const box = $("p-media");
+  box.innerHTML = "";
+  (data.media || []).forEach((m) => {
+    const fig = document.createElement("figure");
+    if (m.type === "img") {
+      const i = document.createElement("img");
+      i.src = m.src; i.alt = m.caption || "";
+      fig.append(i);
+    } else if (m.type === "video") {
+      const v = document.createElement("video");
+      v.src = m.src; v.controls = true; v.playsInline = true;
+      fig.append(v);
+    }
+    if (m.caption) {
+      const c = document.createElement("figcaption");
+      c.textContent = m.caption;
+      fig.append(c);
+    }
+    box.append(fig);
+  });
+  $("panel").hidden = false;
+}
+const closePanel = () => ($("panel").hidden = true);
+$("close").onclick = closePanel;
+$("panel").addEventListener("click", (e) => e.target.id === "panel" && closePanel());
+document.addEventListener("keydown", (e) => e.key === "Escape" && closePanel());
+
+document.querySelectorAll(".obj").forEach((b) => {
+  b.onclick = () => {
+    if (b.dataset.id === "letter") {
+      if (Date.now() < ANNIVERSARY) {
+        const left = Math.ceil((ANNIVERSARY - Date.now()) / 86400000);
+        return openPanel({ title: "🔒 Пока закрыто", text: `Письмо откроется 11 января 2027. Осталось дней: ${left}. Терпение, Бодик.` });
+      }
+      return openPanel({ title: "С годовщиной! 💌", text: "Сюда напиши письмо." });
+    }
+    openPanel(SECTIONS[b.dataset.id]);
+  };
+});
+
+// Пасхалка: 5 нажатий на луну
+let moonClicks = 0;
+$("moon").onclick = () => {
+  if (++moonClicks === 5) { moonClicks = 0; openPanel(SECRET); }
+};
+
+/* ============ ПАДАЮЩИЕ СЕРДЕЧКИ И ЛЕПЕСТКИ ============ */
+const cv = $("petals"), ctx = cv.getContext("2d");
+let W, H, burst = false;
+const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
+resize();
+addEventListener("resize", resize);
+
+const COLORS = ["#ff8fab", "#ff5d8f", "#ffc2d1", "#ffb86b", "#e0aaff"];
+const rand = (a, b) => a + Math.random() * (b - a);
+const make = (y) => ({
+  x: rand(0, W), y: y ?? rand(-H, 0), s: rand(8, 20), vy: rand(.6, 1.8), sway: rand(0, 6.28),
+  rot: rand(0, 6.28), vr: rand(-.03, .03), heart: Math.random() < .35, c: COLORS[Math.floor(rand(0, COLORS.length))],
+});
+const count = innerWidth < 640 ? 35 : 70;
+const items = Array.from({ length: count }, () => make());
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const p of items) {
+    p.y += p.vy * (burst ? 5 : 1);
+    p.sway += .02;
+    p.x += Math.sin(p.sway) * .8 + (burst ? Math.sin(p.rot) * 4 : 0);
+    p.rot += p.vr;
+    if (p.y > H + 30) Object.assign(p, make(-20));
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.c;
+    ctx.globalAlpha = .85;
+    if (p.heart) {
+      ctx.font = `${p.s * 1.4}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText("♥", 0, 0);
+    } else {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.s * .5, p.s * .9, 0, 0, 6.28);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  if (!calm) requestAnimationFrame(draw);
+}
+draw();
