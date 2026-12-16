@@ -14,50 +14,50 @@ const WRONG = [
 ];
 
 /* ============ СОДЕРЖИМОЕ ПРЕДМЕТОВ ============
-   Фото и видео кладёшь в папку media и добавляешь так:
-   { type: "img",   src: "media/foto1.jpg",  caption: "Подпись" }
-   { type: "video", src: "media/video1.mp4", caption: "Подпись" }
+   Фото и видео кладёшь в папку  и добавляешь так:
+   { type: "img",   src: "/foto1.jpg",  caption: "Подпись" }
+   { type: "video", src: "/video1.mp4", caption: "Подпись" }
    { type: "text",  caption: "Просто текст" }
 */
 const SECTIONS = {
   bored: {
     title: "Воспаминания",
     text: "Просто забавные моменты 😁",
-    media: [
-      { type: "video", src: "media/video2.mp4", caption: "Словила момент)))" }, { type: "img",   src: "media/foto7.jpg", caption: "Уебнись)" },{ type: "video", src: "media/video6.mp4", caption: "Блатной 😎" },
+    : [
+      { type: "video", src: "/video2.mp4", caption: "Словила момент)))" }, { type: "img",   src: "/foto7.jpg", caption: "Уебнись)" },{ type: "video", src: "/video6.mp4", caption: "Блатной 😎" },
     ],
   },
   motivation: {
     title: "Для мотивации",
     text: "Знаешь, просто хотела напомнить одну важную вещь: я очень ценю всё, что ты делаешь, и бесконечно тобой горжусь. Для меня ты — настоящая опора. Даже если сейчас непросто и кажется, что всё движется медленно, не сомневайся в себе. У тебя всё получится, пусть и не прямо сегодня. Ты уже не раз доказывал, что способен справиться с самым сложным — справишься и сейчас. Я всегда в тебя верю и всегда на твоей стороне, что бы ни случилось",
-    media: [{ type: "video", src: "media/video1.mp4", caption: "Ты у меня качок)" }],
+    : [{ type: "video", src: "/video1.mp4", caption: "Ты у меня качок)" }],
   },
   sleep: {
     title: "Если не спится",
     text: "Закрывай глазки , слушай эту мелодию и представь что я рядом)",
-    media: [{ type: "audio", src: "media/golos1.mp3", caption: "Может так уснешь хихик" }],
+    : [{ type: "audio", src: "/golos1.mp3", caption: "Может так уснешь хихик" }],
   },
   door: {
     title: "Если мы поссорились",
     text: "Ты знаешь , я всё равно очень тебя люблю и ценю, даже когда мы злимся друг на друга. Не хочу, чтобы обиды делали нас чужими. Давай успокоимся , не будем сейчас делать поспешных выводов — у нас всё наладится, пусть и не в эту секунду.",
-    media: [{ type: "video", src: "media/video3.mp4", caption: "Теперь ты так можешь кататься на пассажирском)" },{ type: "video", src: "media/video4.mp4", caption: "Надо меньше ссориться , что бы таких моментов было больше" },{ type: "video", src: "media/video5.mp4", caption: "Ты как всегда 😂" }],
+    : [{ type: "video", src: "/video3.mp4", caption: "Теперь ты так можешь кататься на пассажирском)" },{ type: "video", src: "/video4.mp4", caption: "Надо меньше ссориться , что бы таких моментов было больше" },{ type: "video", src: "/video5.mp4", caption: "Ты как всегда 😂" }],
   },
   angry: {
     title: "Если злишься",
     text: "Выдохни. Вот тебе кактус, он злится вместе с тобой 🌵 Что бы разрядить обстановку вот тебе твои смешные фотки , ну может и мои )",
-    media: [{ type: "img",   src: "media/foto1.jpg", caption: "Такой красавчик)" },{ type: "img",   src: "media/foto2.jpg", caption: "Как будто что то замышляешь" },{ type: "img",   src: "media/foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },{ type: "img",   src: "media/foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },{ type: "img",   src: "media/foto5.jpg", caption: "Свинюшка 🐽" },{ type: "img",   src: "media/foto6.jpg", caption: "Свинюшка 🐽" }],
+    : [{ type: "img",   src: "/foto1.jpg", caption: "Такой красавчик)" },{ type: "img",   src: "/foto2.jpg", caption: "Как будто что то замышляешь" },{ type: "img",   src: "/foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },{ type: "img",   src: "/foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },{ type: "img",   src: "/foto5.jpg", caption: "Свинюшка 🐽" },{ type: "img",   src: "/foto6.jpg", caption: "Свинюшка 🐽" }],
   },
   miss: {
     title: "Если скучаешь по мне",
     text: "Я тоже. Включай)",
-    media: [{ type: "audio", src: "media/golos2.m4a", caption: "Какая то частичка меня рядом 💋" },
-           { type: "img",   src: "media/foto6.jpg", caption: "Это тебе виртуальный поцелуйчик)" },
+    : [{ type: "audio", src: "/golos2.m4a", caption: "Какая то частичка меня рядом 💋" },
+           { type: "img",   src: "/foto6.jpg", caption: "Это тебе виртуальный поцелуйчик)" },
           ],
   },
   history: {
     title: "Наша история",
     text: "С чего всё началось и что было дальше.",
-    media: [
+    : [
       { type: "text", caption: "11 января 2025: начало. Добавь сюда фото и подпись." },
       { type: "text", caption: "Первое свидание, поездки, важные дни: добавляй по порядку." },
     ],
@@ -133,9 +133,9 @@ function openPanel(data) {
       $("p-result").textContent = l[Math.floor(Math.random() * l.length)];
     };
   }
-  const box = $("p-media");
+  const box = $("p-");
   box.innerHTML = "";
-  (data.media || []).forEach((m) => {
+  (data. || []).forEach((m) => {
     const fig = document.createElement("figure");
     if (m.type === "img") {
       const i = document.createElement("img");
@@ -161,7 +161,7 @@ function openPanel(data) {
 }
 const closePanel = () => {
   $("panel").hidden = true;
-  $("p-media").innerHTML = "";
+  $("p-").innerHTML = "";
 };
 $("close").onclick = closePanel;
 $("panel").addEventListener("click", (e) => e.target.id === "panel" && closePanel());
@@ -201,7 +201,7 @@ const make = (y) => ({
 });
 const count = innerWidth < 640 ? 35 : 70;
 const items = Array.from({ length: count }, () => make());
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = match("(prefers-reduced-motion: reduce)").matches;
 
 function draw() {
   ctx.clearRect(0, 0, W, H);
