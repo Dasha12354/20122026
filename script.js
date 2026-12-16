@@ -26,7 +26,7 @@ const SECTIONS = {
     text: "Просто забавные моменты 😁",
     media: [
       { type: "video", src: "video2.mp4", caption: "Словила момент)))" },
-      { type: "img", src: "foto7.jpg", caption: "Уебнись)" },
+      { type: "img", src: "foto6.jpg", caption: "Уебнись)" },
       { type: "video", src: "video6.mp4", caption: "Блатной 😎" },
     ],
   },
@@ -58,7 +58,7 @@ const SECTIONS = {
       { type: "img", src: "foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },
       { type: "img", src: "foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },
       { type: "img", src: "foto5.jpg", caption: "Свинюшка 🐽" },
-      { type: "img", src: "foto6.jpg", caption: "" },
+      { type: "img", src: "foto6.jpg", caption: "Уебнись)" },
     ],
   },
   miss: {
