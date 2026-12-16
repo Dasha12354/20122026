@@ -58,7 +58,7 @@ const SECTIONS = {
       { type: "img", src: "foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },
       { type: "img", src: "foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },
       { type: "img", src: "foto5.jpg", caption: "Свинюшка 🐽" },
-      { type: "img", src: "foto6.jpg", caption: "Свинюшка 🐽" },
+      { type: "img", src: "foto6.jpg", caption: "" },
     ],
   },
   miss: {
@@ -66,7 +66,7 @@ const SECTIONS = {
     text: "Я тоже. Включай)",
     media: [
       { type: "audio", src: "golos2.m4a", caption: "Какая то частичка меня рядом 💋" },
-      { type: "img", src: "foto6.jpg", caption: "Это тебе виртуальный поцелуйчик)" },
+      { type: "img", src: "foto7.jpg", caption: "Это тебе виртуальный поцелуйчик)" },
     ],
   },
   history: {
