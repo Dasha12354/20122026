@@ -92,12 +92,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #p-btn { margin: 16px 0 6px; padding: 12px 20px; border: 0; border-radius: 14px; background: var(--lamp); color: #3a1030; font-weight: 700; }
 #p-result { font-family: "Caveat", cursive; font-size: 1.8rem; color: var(--lamp); min-height: 2em; }
 #p-media { display: grid; gap: 14px; margin-top: 16px; }
-#p-media img, #p-media video { width: 100%; border-radius: 14px; display: block; }
+#p-media img, #p-media video, #p-media audio { width: 100%; border-radius: 14px; display: block; }
 #p-media figcaption { margin-top: 6px; font-size: .9rem; opacity: .8; }
 
 @media (prefers-reduced-motion: reduce) {
   .halo, .bob, .screen, .stars circle, .bulbs circle, .card, .field.shake { animation: none; }
   #gate { transition: none; }
+  
 }
 
 /* --- колесо --- */
