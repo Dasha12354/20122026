@@ -21,10 +21,10 @@ const WRONG = [
 */
 const SECTIONS = {
   bored: {
-    title: "Если тебе скучно",
-    text: "Вообще если тебе скучно ты бы мог и сом мной время провести , но раз открыл эту вкладочку то развекись посмотрев это 😂",
+    title: "Воспаминания",
+    text: "Просто забавные моменты 😁",
     media: [
-      { type: "video", src: "media/video2.mp4", caption: "Словила момент)))" },
+      { type: "video", src: "media/video2.mp4", caption: "Словила момент)))" }, { type: "img",   src: "media/foto7.jpg", caption: "Уебнись)" },{ type: "video", src: "media/video6.mp4", caption: "Блатной 😎" },
     ],
   },
   motivation: {
@@ -35,23 +35,25 @@ const SECTIONS = {
   sleep: {
     title: "Если не спится",
     text: "Закрывай глазки , слушай эту мелодию и представь что я рядом)",
-    media: [{ type: "audio", src: "media/golos1.mp3", caption: "Может так уснешь хихик" },],
+    media: [{ type: "audio", src: "media/golos1.mp3", caption: "Может так уснешь хихик" }],
   },
   door: {
     title: "Если мы поссорились",
     text: "Ты знаешь , я всё равно очень тебя люблю и ценю, даже когда мы злимся друг на друга. Не хочу, чтобы обиды делали нас чужими. Давай успокоимся , не будем сейчас делать поспешных выводов — у нас всё наладится, пусть и не в эту секунду.
 ",
-    media: [{ type: "text", caption: "Сюда добавь милое извинение и наши лучшие моменты." }],
+    media: [{ type: "video", src: "media/video3.mp4", caption: "Теперь ты так можешь кататься на пассажирском)" },{ type: "video", src: "media/video4.mp4", caption: "Надо меньше ссориться , что бы таких моментов было больше" },{ type: "video", src: "media/video5.mp4", caption: "Ты как всегда 😂" }],
   },
   angry: {
     title: "Если злишься",
     text: "Выдохни. Вот тебе кактус, он злится вместе с тобой 🌵 Что бы разрядить обстановку вот тебе твои смешные фотки , ну может и мои )",
-    media: [{ type: "img",   src: "media/foto1.jpg", caption: "Такой красавчик)" },{ type: "img",   src: "media/foto2.jpg", caption: "Как будто что то замышляешь" },{ type: "img",   src: "media/foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },{ type: "img",   src: "media/foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },{ type: "img",   src: "media/foto5.jpg", caption: "Свинюшка 🐽" },],
+    media: [{ type: "img",   src: "media/foto1.jpg", caption: "Такой красавчик)" },{ type: "img",   src: "media/foto2.jpg", caption: "Как будто что то замышляешь" },{ type: "img",   src: "media/foto3.jpg", caption: "А это ты меня в крысу сфоткал)" },{ type: "img",   src: "media/foto4.jpg", caption: "Сначала ковыряешься в носу , а потом в меня кидаешься" },{ type: "img",   src: "media/foto5.jpg", caption: "Свинюшка 🐽" },{ type: "img",   src: "media/foto6.jpg", caption: "Свинюшка 🐽" }],
   },
   miss: {
     title: "Если скучаешь по мне",
     text: "Я тоже. Включай)",
-    media: [{ type: "audio", src: "media/golos2.m4a", caption: "Какая то частичка меня рядом 💋" },],
+    media: [{ type: "audio", src: "media/golos2.m4a", caption: "Какая то частичка меня рядом 💋" },
+           { type: "img",   src: "media/foto6.jpg", caption: "Это тебе виртуальный поцелуйчик)" },
+          ],
   },
   history: {
     title: "Наша история",
@@ -81,7 +83,7 @@ const SECTIONS = {
 
 const SECRET = {
   title: "Ты нашёл секрет 🤫",
-  text: "Пять раз нажал на луну, значит, внимательный. Здесь напиши самое личное.",
+  text: "Пять раз нажал на луну, внимательный)  Здесь напиши самое личное.",
 };
 
 /* ============ ПАРОЛЬ ============ */
