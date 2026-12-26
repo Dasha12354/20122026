@@ -28,6 +28,7 @@ const SECTIONS = {
       { type: "video", src: "video2.mp4", caption: "Словила момент)))" },
       { type: "img", src: "foto6.jpg", caption: "Уебнись)" },
       { type: "video", src: "video6.mp4", caption: "Блатной 😎" },
+      { type: "video", src: "video7.mp4", caption: "🙈❤️" },
     ],
   },
   motivation: {
